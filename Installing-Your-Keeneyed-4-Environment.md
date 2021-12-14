@@ -33,7 +33,7 @@ Runs a test on a driver, whose name is described in the `driver` parameter. The 
 Not currently supported.
 
 ## `execute <project file>`
-The `execute` command runs code stored in a file in the environment's `projects` directory. Absolute paths don't work, so you can't target any file in the system, but it executes whatever code inputted using KE4 drivers installed, so no need to import a million different files to get your code to run properly. Also allows for advanced breakpoints (coming soon), which give variable data.  
+The `execute` command runs code stored in a project's `master.py` file in the environment's `projects` directory. Absolute paths don't work, so you can't target any file in the system, but it executes whatever code inputted using KE4 drivers installed, so no need to import a million different files to get your code to run properly. Also allows for advanced breakpoints (coming soon), which give variable data.  
 > Aliases for `execute` include `exec` and `e`.  
 
 ## `backup <directory>`
@@ -57,3 +57,20 @@ The simplest command. Reloads the files installed when you first got the environ
 > Aliases for `update` include `u`.
 
 # Your First Project
+Aside from allowing you to use the Keeneyed-4 software, the environment is designed to allow you to give descriptions and names to your projects beyond just the functional file names. These data are stored in `.ke4.dat` files inside your project folder.  
+
+Any Keeneyed-4 project has one data file that must be included: the `project-info.ke4.dat` file, which describes key information about the project. The project info file can be located in the root directory of the project. However, you can include as many data files as you want 
+
+Beyond the datafiles, a project must also include a `master.py` file in the root directory. These master files are the files that are executed when you open the Keeneyed-4 CLI and use the `execute` command on your project. Usually you'd want to import all your other files in these, and then execute a main routine.  
+
+Here's an example project that contains one program stored in the `master.py` file, which manipulates data stored in the project's `data/data_n.csv` CSV files.  
+
+    projects
+    ├─ data
+       ├─ data_1.csv
+       ├─ data_2.csv
+       ├─ data_3.csv
+    ├─ master.py
+    ├─ project-info.ke4.dat
+
+However, beyond having the `master.py` and `project-info.ke4.dat` files in a directory, any folder can count as a project. Commands will come which will allow you to set up a basic project using the CLI automatically.  
