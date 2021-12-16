@@ -54,7 +54,11 @@ Loads the specified project into the environment. If the environment is improper
 
 ## `update`
 The simplest command. Reloads the files installed when you first got the environment, getting updates off of GitHub.  
-> Aliases for `update` include `u`.
+> Aliases for `update` include `u`.  
+
+## `createproject <dir> <name>`
+Creates a new project ready to go at `dir`. `name` is required and states what the project should be named in the data files.  
+> Aliases for `createproject` include `createproj`, `create`, and `c`.
 
 # Your First Project
 Aside from allowing you to use the Keeneyed-4 software, the environment is designed to allow you to give descriptions and names to your projects beyond just the functional file names. These data are stored in `.ke4.dat` files inside your project folder.  
