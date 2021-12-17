@@ -55,3 +55,14 @@ Now, let's see how we can construct this exact neural network in Python using th
             layer = 3
         ),
     ])
+
+This code creates an object, `myfnn`, which allows us to run data through the defined neural network. The only argument given to the `FeedforwardNeuralNetwork` object's initialization is `neuronList`, to say, a list of neurons with their names, self-modifying variables, functions, and layers predefined. Each neuron takes 4 arguments:  
+1. `name`, which defines the name of the neuron. The name allows you to get data from the previous layer inside a neuron function. Each function given to neurons must contain an argument `standardArguments`, into which data from previous layers are given to the function. The function can access these data like a dictionary, using the names of the neurons that outputted individual data as the key to access said data. For example, if we have an FNN with two hidden layers, the first with neurons named `n1`, `n2`, and `n3`, we can access these data in a neuron in the second hidden layer like so -  
+  
+    ...  
+    print("Neuron in layer 2 receiving info " + str(standardArguments["n1"] + " from n1."))  
+    print("Neuron in layer 2 receiving info " + str(standardArguments["n2"] + " from n2."))  
+    print("Neuron in layer 2 receiving info " + str(standardArguments["n3"] + " from n3."))  
+    return standardArguments["n1"] + standardArguments["n2"] + standardArguments["n3"]
+
+2. `evolvingArguments`, which define arguments that are given to the function each time that the function is run and which are changed by the running of the function, depending on its output. For example, 
